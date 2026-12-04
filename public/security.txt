@@ -1,0 +1,4 @@
+Contact: mailto:pagalba@gmail.com
+Expires: 2027-12-04T23:59:59.000Z
+Preferred-Languages: lt, en
+Canonical: https://minciudialogai.lt/.well-known/security.txt
