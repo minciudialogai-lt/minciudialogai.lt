@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={`Privatumo politika - ${SITE.brand}`}
+  description="Minčių dialogai privatumo politika: kokie duomenys tvarkomi registruojantis į priklausomybių konsultacijas, koks naršyklės duomenų naudojimas ir jūsų teisės pagal BDAR."
+>
+  <section class="pt-12 pb-24 md:pt-16 md:pb-32">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="hero-enter space-y-4 max-w-[62ch]">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-forest-900 dark:text-forest-400">
+          Privatumo pareiškimas
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-ink-light dark:text-ink-dark">
+          Privatumo politika
+        </h1>
+        <p class="text-sm font-mono text-muted-light dark:text-muted-dark">
+          Atnaujinta: 2026-12-04
+        </p>
+      </div>
+
+      <div class="space-y-6 text-sm sm:text-base text-muted-light dark:text-muted-dark leading-relaxed">
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            1. Duomenų valdytojas
+          </h2>
+          <p>
+            Šios svetainės (<span class="font-mono text-ink-light dark:text-ink-dark">minciudialogai.lt</span>)
+            ir individualios priklausomybių konsultavimo praktikos „{SITE.brand}“ duomenų valdytoja yra
+            <strong class="font-medium text-ink-light dark:text-ink-dark">{SITE.consultantName}</strong>.
+          </p>
+          <p>
+            Kontaktinis el. paštas duomenų apsaugos ir privatumo klausimais:
+            <a
+              href={`mailto:${SITE.email}`}
+              class="font-medium text-forest-900 dark:text-forest-400 underline underline-offset-4"
+            >
+              {SITE.email}
+            </a>.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            2. Kokie duomenys renkami ir kodėl
+          </h2>
+          <p>
+            Svetainė neturi atskiros duomenų bazės ir nerenka lankytojų profiliavimo ar rinkodaros
+            duomenų. Asmens duomenys gaunami tik tada, kai patys inicijuojate užklausą dėl konsultacijos:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-ink-light/90 dark:text-ink-dark/90">
+            <li>
+              <strong>El. pašto užklausa arba paruošimo forma puslapyje /registracija:</strong> vardas
+              (neprivaloma, galima kreiptis anonimiškai), el. pašto adresas arba telefono numeris,
+              pasirinktas konsultacijos formatas, pageidaujamas laikas ir jūsų pateiktas komentaras.
+              Forma neišsiunčia duomenų per svetainės serverį, o tik paruošia laiško juodraštį jūsų
+              pašto programoje.
+            </li>
+          </ul>
+          <p>
+            Duomenys tvarkomi vadovaujantis Bendruoju duomenų apsaugos reglamentu (BDAR) 6 str. 1 d.
+            b punktu (veiksmams prieš sudarant paslaugų teikimo susitarimą ir jo vykdymui) bei 6 str.
+            1 d. a punktu ir 9 str. 2 d. a punktu, kai savanoriškai pateikiate jautrią informaciją
+            apie savo situaciją ar savijautą.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            3. Slapukai ir naršyklės saugykla
+          </h2>
+          <p>
+            Ši svetainė nenaudoja reklaminių, analitinių ar trečiųjų šalių sekimo slapukų. Naudojama
+            tik vietinė naršyklės saugykla būtinam funkcionalumui:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-ink-light/90 dark:text-ink-dark/90">
+            <li>
+              <span class="font-mono text-xs sm:text-sm">localStorage (md-theme-choice)</span>: išsaugo jūsų
+              pasirinktą šviesią arba tamsią svetainės temą. Duomenys lieka tik jūsų įrenginyje.
+            </li>
+            <li>
+              <span class="font-mono text-xs sm:text-sm">sessionStorage (md-registration-draft)</span>:
+              laikinai išsaugo registracijos formos juodraštį aktyviame naršyklės skirtuke, kad būtų
+              parodytas laiško patvirtinimas. Duomenys automatiškai pašalinami uždarius skirtuką arba
+              paspaudus formos atstatymą.
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            4. Trečiųjų šalių paslaugos ir talpinimas
+          </h2>
+          <ul class="list-disc pl-5 space-y-2 text-ink-light/90 dark:text-ink-dark/90">
+            <li>
+              <strong>GitHub Pages:</strong> svetainė talpinama GitHub Pages infrastruktūroje.
+              Saugumo ir paslaugos veikimo tikslais GitHub gali tvarkyti techninius serverio žurnalus
+              (pvz., IP adresą ir užklausos laiką) pagal GitHub privatumo pareiškimą.
+            </li>
+            <li>
+              <strong>Socialiniai tinklai (Instagram, Facebook):</strong> svetainėje pateikiamos tik
+              paprastos išorinės nuorodos be įterptų sekimo įskiepių.
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            5. Konfidencialumas ir saugojimo terminas
+          </h2>
+          <p>
+            Visa komunikacija ir konsultacijų turinys yra konfidencialūs. Jūsų pateikti duomenys
+            neperduodami tretiesiems asmenims, išskyrus atvejus, kai to reikalauja Lietuvos
+            Respublikos įstatymai (pvz., esant tiesioginei grėsmei žmogaus gyvybei ar sveikatai).
+          </p>
+          <p>
+            Susirašinėjimas dėl registracijos saugomas tik tiek, kiek būtina atsakyti į užklausą ir
+            suderinti konsultacijas, o pasibaigus poreikiui arba gavus jūsų prašymą yra ištrinamas.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+            6. Jūsų teisės pagal BDAR
+          </h2>
+          <p>
+            Turite teisę susipažinti su tvarkomais savo asmens duomenimis, prašyti juos ištaisyti,
+            ištrinti, apriboti jų tvarkymą, nesutikti su tvarkymu arba bet kada atšaukti savo sutikimą.
+          </p>
+          <p>
+            Prašymus galite pateikti el. paštu
+            <a
+              href={`mailto:${SITE.email}`}
+              class="font-medium text-forest-900 dark:text-forest-400 underline underline-offset-4"
+            >
+              {SITE.email}
+            </a>. Į užklausas atsakoma per kelias darbo dienas (teisės aktuose nustatytas maksimalus terminas
+            yra 1 mėnuo).
+          </p>
+          <p>
+            Jei manote, kad jūsų teisės buvo pažeistos, turite teisę pateikti skundą Valstybinei
+            duomenų apsaugos inspekcijai (L. Sapiegos g. 17, 10312 Vilnius,
+            <a
+              href="https://vdai.lrv.lt"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-forest-900 dark:text-forest-400 underline underline-offset-4"
+            >
+              vdai.lrv.lt
+            </a>).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /submit
+
+Sitemap: https://minciudialogai.lt/sitemap.xml

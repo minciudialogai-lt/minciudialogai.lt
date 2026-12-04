@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { RegistrationWorkbench } from '../components/RegistrationWorkbench';
+import { SITE } from '../data/site';
+import thingImage from '../assets/thing.webp';
+
+const optimizedThing = await getImage({ src: thingImage, width: 800, format: 'webp', quality: 82 });
+---
+
+<Layout
+  title={`Užklausos pateikimas - ${SITE.brand}`}
+  description="Patvirtinkite ir išsiųskite paruoštą registracijos el. laišką."
+  noIndex={true}
+>
+  <section class="pt-12 pb-24 md:pt-16 md:pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="hero-enter space-y-4 max-w-[60ch]">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-forest-900 dark:text-forest-400">
+          Registracijos pateikimas
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-ink-light dark:text-ink-dark">
+          Jūsų užklausa konsultacijai
+        </h1>
+        <p class="text-base sm:text-lg text-muted-light dark:text-muted-dark leading-relaxed">
+          Peržiūrėkite ir išsiųskite paruoštą el. laišką per savo pašto programą arba
+          nukopijuokite jo tekstą.
+        </p>
+      </div>
+      <RegistrationWorkbench
+        client:load
+        mode="submit"
+        sidebarImageSrc={optimizedThing.src}
+        sidebarImageWidth={Number(optimizedThing.attributes.width)}
+        sidebarImageHeight={Number(optimizedThing.attributes.height)}
+      />
+    </div>
+  </section>
+</Layout>

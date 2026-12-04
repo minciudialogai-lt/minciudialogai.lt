@@ -1,0 +1,214 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { Navbar } from '../components/Navbar';
+import { SITE } from '../data/site';
+import logoImg from '../assets/logo.webp';
+import logoWhiteImg from '../assets/logo-white.webp';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = SITE.fullTitle,
+  description = SITE.description,
+  currentPath = Astro.url.pathname,
+  noIndex = false,
+} = Astro.props;
+
+const canonicalUrl = `https://minciudialogai.lt${currentPath}`;
+const headerLogo = await getImage({ src: logoImg, width: 80, height: 80, format: 'webp', quality: 85 });
+const headerLogoWhite = await getImage({ src: logoWhiteImg, width: 80, height: 80, format: 'webp', quality: 85 });
+---
+
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#034727" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="lt_LT" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        localStorage.removeItem('md-theme');
+        const useDark = localStorage.getItem('md-theme-choice') === 'dark';
+        if (useDark) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-[100dvh] flex flex-col bg-canvas-light dark:bg-canvas-dark text-ink-light dark:text-ink-dark selection:bg-forest-900 selection:text-canvas-light dark:selection:bg-forest-400 dark:selection:text-forest-950">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-forest-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas-light"
+    >
+      Pereiti prie pagrindinio turinio
+    </a>
+    <Navbar
+      client:load
+      currentPath={currentPath}
+      logoSrc={headerLogo.src}
+      logoWhiteSrc={headerLogoWhite.src}
+    />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <footer class="border-t border-border-light dark:border-border-dark bg-canvas-light dark:bg-canvas-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+          <div class="md:col-span-5 space-y-4">
+            <a href="/" class="inline-flex items-center gap-3 text-lg font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl overflow-hidden shrink-0 dark:bg-white">
+                <Image
+                  src={logoImg}
+                  alt="Minčių dialogai logotipas"
+                  width={44}
+                  height={44}
+                  widths={[44, 88]}
+                  sizes="44px"
+                  format="webp"
+                  quality={85}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-contain"
+                />
+              </span>
+              <span>{SITE.brand}</span>
+            </a>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed max-w-[42ch]">
+              Konfidencialios individualios priklausomybių konsultacijos Kaune ir nuotoliu.
+              Priklausomybių konsultantė, klinikinės sveikatos psichologijos magistrantė {SITE.consultantName}.
+            </p>
+            <p class="text-sm text-ink-light dark:text-ink-dark">
+              <a
+                href={`mailto:${SITE.email}`}
+                class="underline decoration-border-light dark:decoration-border-dark underline-offset-4 hover:decoration-forest-900 dark:hover:decoration-forest-400 transition-colors"
+              >
+                {SITE.email}
+              </a>
+            </p>
+          </div>
+          <div class="md:col-span-3 space-y-3">
+            <h2 class="text-sm font-semibold text-ink-light dark:text-ink-dark">Puslapiai</h2>
+            <ul class="space-y-2.5 text-sm text-muted-light dark:text-muted-dark">
+              <li>
+                <a href="/" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  Priklausomybių konsultacijos
+                </a>
+              </li>
+              <li>
+                <a href="/apie-mane" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  Apie mane
+                </a>
+              </li>
+              <li>
+                <a href="/registracija" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  {SITE.primaryCtaLabel}
+                </a>
+              </li>
+              <li>
+                <a href="/#duk" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  Dažniausiai užduodami klausimai
+                </a>
+              </li>
+              <li>
+                <a href="/privatumo-politika" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  Privatumo politika
+                </a>
+              </li>
+              <li>
+                <a href="/accessibility.html" class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors">
+                  Prieinamumo pareiškimas
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="md:col-span-4 space-y-3">
+            <h2 class="text-sm font-semibold text-ink-light dark:text-ink-dark">Nuorodos ir socialiniai tinklai</h2>
+            <ul class="space-y-2.5 text-sm text-muted-light dark:text-muted-dark">
+              <li>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors"
+                >
+                  El. paštas ({SITE.email})
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors"
+                >
+                  Instagram (@minciu.dialogai)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-forest-900 dark:hover:text-forest-400 transition-colors"
+                >
+                  Facebook (Minčių dialogai)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-border-light dark:border-border-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted-light dark:text-muted-dark">
+          <p>&copy; {new Date().getFullYear()} {SITE.brand}. Visos teisės saugomos.</p>
+          <p>Konfidenciali pagalba Kaune ir nuotoliu.</p>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const nodes = document.querySelectorAll('[data-reveal]');
+        if (!nodes.length || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('js-reveal-ready');
+        const vh = window.innerHeight || 900;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-revealed', 'true');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        nodes.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.95) {
+            el.setAttribute('data-revealed', 'true');
+          } else {
+            observer.observe(el);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
