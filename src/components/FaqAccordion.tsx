@@ -14,11 +14,9 @@ interface FaqAccordionProps {
   scrollLinked?: boolean;
 }
 
-const DESKTOP_STEP_QUERY =
-  '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)';
+const DESKTOP_STEP_QUERY = '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)';
 
 const HEADER_OFFSET = 72;
-
 export function FaqAccordion({ items, scrollLinked = false }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [isDesktopStep, setIsDesktopStep] = useState(false);
@@ -28,25 +26,20 @@ export function FaqAccordion({ items, scrollLinked = false }: FaqAccordionProps)
 
   useEffect(() => {
     if (!scrollLinked) return;
-
     const media = window.matchMedia(DESKTOP_STEP_QUERY);
     const updateMedia = () => setIsDesktopStep(media.matches);
     updateMedia();
     media.addEventListener('change', updateMedia);
-
     let rafId = 0;
 
     const syncFromScroll = () => {
       rafId = 0;
       if (!media.matches || Date.now() < lockUntilRef.current) return;
-
       const section = rootRef.current?.closest<HTMLElement>('section');
       if (!section) return;
-
       const stageHeight = window.innerHeight - HEADER_OFFSET;
       const scrollable = section.offsetHeight - stageHeight;
       if (scrollable <= 0) return;
-
       const rect = section.getBoundingClientRect();
       const scrolled = Math.min(scrollable, Math.max(0, HEADER_OFFSET - rect.top));
       const progress = scrolled / scrollable;

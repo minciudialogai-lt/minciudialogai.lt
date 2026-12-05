@@ -17,7 +17,7 @@ import { SITE } from '../data/site';
           Privatumo politika
         </h1>
         <p class="text-sm font-mono text-muted-light dark:text-muted-dark">
-          Atnaujinta: 2026-12-04
+          Atnaujinta: 2026-12-05
         </p>
       </div>
 
@@ -52,11 +52,15 @@ import { SITE } from '../data/site';
           </p>
           <ul class="list-disc pl-5 space-y-2 text-ink-light/90 dark:text-ink-dark/90">
             <li>
-              <strong>El. pašto užklausa arba paruošimo forma puslapyje /registracija:</strong> vardas
+              <strong>El. pašto užklausa arba registracijos forma puslapyje /registracija:</strong> vardas
               (neprivaloma, galima kreiptis anonimiškai), el. pašto adresas arba telefono numeris,
               pasirinktas konsultacijos formatas, pageidaujamas laikas ir jūsų pateiktas komentaras.
-              Forma neišsiunčia duomenų per svetainės serverį, o tik paruošia laiško juodraštį jūsų
-              pašto programoje.
+              Registracijos procese ir svetainės apsaugai dalyvauja „Cloudflare“ (CF) infrastruktūra,
+              o susirašinėjimui bei užklausų gavimui pagrindinai naudojama „Gmail“ el. pašto paslauga.
+            </li>
+            <li>
+              <strong>Nuotolinės konsultacijos:</strong> nuotoliniai susitikimai vyksta per „Google Meet“
+              vaizdo skambučių platformą.
             </li>
           </ul>
           <p>
@@ -91,13 +95,41 @@ import { SITE } from '../data/site';
 
         <article class="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-3">
           <h2 class="text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-            4. Trečiųjų šalių paslaugos ir talpinimas
+            4. Trečiųjų šalių paslaugos, talpinimas ir duomenų perdavimas
           </h2>
+          <p>
+            Kadangi ši svetainė, registracijos procesas, susirašinėjimas ir nuotolinės konsultacijos
+            veikia naudojant išorinių paslaugų teikėjų infrastruktūrą, jūsų techniniai ir (arba)
+            registracijos bei komunikacijos metu pateikti duomenys gali būti perduodami ir tvarkomi
+            <strong class="font-medium text-ink-light dark:text-ink-dark">Cloudflare (CF)</strong>,
+            <strong class="font-medium text-ink-light dark:text-ink-dark">Google (Gmail, Google Meet)</strong>
+            ir <strong class="font-medium text-ink-light dark:text-ink-dark">GitHub</strong> sistemose:
+          </p>
           <ul class="list-disc pl-5 space-y-2 text-ink-light/90 dark:text-ink-dark/90">
             <li>
-              <strong>GitHub Pages:</strong> svetainė talpinama GitHub Pages infrastruktūroje.
-              Saugumo ir paslaugos veikimo tikslais GitHub gali tvarkyti techninius serverio žurnalus
-              (pvz., IP adresą ir užklausos laiką) pagal GitHub privatumo pareiškimą.
+              <strong>Cloudflare (CF):</strong> dalyvauja svetainės veikime, srauto apsaugoje ir
+              registracijos procese. Dėl šios priežasties techniniai užklausų duomenys (pvz., IP
+              adresas, naršyklės informacija) ir su registracijos procesu susiję duomenys gali būti
+              perduodami ir tvarkomi „Cloudflare“ infrastruktūroje pagal „Cloudflare“ privatumo politiką.
+            </li>
+            <li>
+              <strong>Gmail (Google):</strong> pagrindinis el. pašto paslaugų teikėjas, naudojamas
+              registracijos užklausoms gauti ir tolimesniam susirašinėjimui
+              (<span class="font-mono text-xs sm:text-sm">{SITE.email}</span>). Jūsų el. laiškų
+              turinys, kontaktiniai ir techniniai pašto duomenys gali būti perduodami bei saugomi
+              „Google“ / „Gmail“ sistemose pagal „Google“ privatumo politiką.
+            </li>
+            <li>
+              <strong>Google Meet (Google):</strong> nuotolinės konsultacijos vyksta per „Google Meet“
+              platformą. Prisijungiant prie vaizdo skambučio, techniniai ryšio duomenys ir jūsų
+              rodoma paskyros ar vardo informacija tvarkomi „Google“ sistemose pagal „Google“
+              privatumo politiką.
+            </li>
+            <li>
+              <strong>GitHub (GitHub Pages):</strong> svetainė talpinama „GitHub Pages“
+              infrastruktūroje. Saugumo ir paslaugos veikimo tikslais „GitHub“ gali gauti ir
+              tvarkyti techninius serverio žurnalus (pvz., IP adresą ir užklausos laiką) pagal
+              „GitHub“ privatumo pareiškimą.
             </li>
             <li>
               <strong>Socialiniai tinklai (Instagram, Facebook):</strong> svetainėje pateikiamos tik
@@ -112,7 +144,9 @@ import { SITE } from '../data/site';
           </h2>
           <p>
             Visa komunikacija ir konsultacijų turinys yra konfidencialūs. Jūsų pateikti duomenys
-            neperduodami tretiesiems asmenims, išskyrus atvejus, kai to reikalauja Lietuvos
+            neperduodami pašaliniams tretiesiems asmenims, išskyrus 4 skyriuje nurodytus techninius
+            paslaugų teikėjus (Cloudflare, Google / Gmail / Google Meet, GitHub), kurių paslaugomis
+            naudojasi ši svetainė ir konsultacijų procesas, bei atvejus, kai to reikalauja Lietuvos
             Respublikos įstatymai (pvz., esant tiesioginei grėsmei žmogaus gyvybei ar sveikatai).
           </p>
           <p>

@@ -473,8 +473,8 @@ export function RegistrationWorkbench({
         </div>
       </form>
 
-      <aside className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-        {sidebarImageSrc && (
+      {sidebarImageSrc && (
+        <aside className="lg:col-span-5 lg:sticky lg:top-28">
           <div className="rounded-2xl overflow-hidden border border-border-light dark:border-border-dark shadow-soft bg-tinted-light dark:bg-surface-dark">
             <img
               src={sidebarImageSrc}
@@ -486,39 +486,8 @@ export function RegistrationWorkbench({
               className="w-full h-auto block object-cover"
             />
           </div>
-        )}
-
-        <div className="rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 space-y-3 text-sm">
-          <h3 className="font-semibold text-ink-light dark:text-ink-dark">
-            Greita informacija
-          </h3>
-          <dl className="space-y-2 text-muted-light dark:text-muted-dark">
-            <div className="flex justify-between gap-4">
-              <dt>Trukmė</dt>
-              <dd className="font-mono font-medium text-ink-light dark:text-ink-dark">{SITE.duration}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt>Kaina</dt>
-              <dd className="font-mono font-medium text-ink-light dark:text-ink-dark">{SITE.price} (derinama)</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt>Atsakymo laikas</dt>
-              <dd className="font-mono font-medium text-ink-light dark:text-ink-dark">{SITE.responseSla}</dd>
-            </div>
-            <div className="flex justify-between gap-4 pt-2 border-t border-border-light dark:border-border-dark">
-              <dt>Tiesioginis el. paštas</dt>
-              <dd>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="font-mono text-xs font-medium text-forest-900 dark:text-forest-400 hover:underline"
-                >
-                  {SITE.email}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </aside>
+        </aside>
+      )}
     </div>
   );
 }

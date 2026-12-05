@@ -19,8 +19,7 @@ Minčių dialogai provides confidential, one-on-one consultations for adults exp
 - [Home](https://minciudialogai.lt/): Overview of counseling services, who they are for, session terms, and FAQ.
 - [About](https://minciudialogai.lt/apie-mane): Education, clinical practice placements, career path, and professional training of Gustė Stanevičiūtė.
 - [Registration](https://minciudialogai.lt/registracija): Consultation booking via the website email preparation form or direct email.
-- [Privacy Policy](https://minciudialogai.lt/privatumo-politika): GDPR privacy statement covering browser storage, registration data, and third-party services.
-- [Accessibility Statement](https://minciudialogai.lt/accessibility.html): WCAG 2.2 Level AA accessibility statement generated via W3C WAI.
+- [Privacy Policy](https://minciudialogai.lt/privatumo-politika): GDPR privacy statement covering browser storage, registration data, Google Meet consultations, and third-party services (Cloudflare, Gmail/Google, GitHub).
 
 ## Social Profiles
 
