@@ -4,7 +4,6 @@ import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
-  ArrowSquareOut,
   Check,
   CheckCircle,
   Copy,
@@ -53,9 +52,8 @@ function buildEmailContent(draft: Omit<FormDraft, 'submittedAt'>) {
 
   const body = lines.join('\n');
   const mailtoHref = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  return { subject, body, mailtoHref, gmailHref };
+  return { subject, body, mailtoHref };
 }
 
 interface RegistrationWorkbenchProps {
@@ -194,8 +192,7 @@ export function RegistrationWorkbench({
               </h2>
               <p className="text-sm sm:text-base text-muted-light dark:text-muted-dark leading-relaxed max-w-[60ch]">
                 Jūsų el. pašto programa turėjo atsidaryti automatiškai su užpildytu laišku.
-                Jei programa neatsidarė arba naudojate Gmail naršyklėje, pasirinkite patogiausią
-                išsiuntimo būdą žemiau.
+                Jei programa neatsidarė, laišką galite nukopijuoti žemiau ir įklijuoti į savo el. pašto paslaugą.
               </p>
             </div>
           </div>
@@ -207,16 +204,6 @@ export function RegistrationWorkbench({
             >
               <EnvelopeSimple size={18} weight="bold" aria-hidden="true" />
               <span>Atidaryti el. pašto programoje</span>
-            </a>
-
-            <a
-              href={submittedEmail.gmailHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center gap-2 rounded-full border border-forest-900/30 dark:border-forest-400/40 bg-tinted-light dark:bg-tinted-dark hover:border-forest-900 dark:hover:border-forest-400 text-ink-light dark:text-ink-dark px-6 py-3 text-sm font-medium whitespace-nowrap"
-            >
-              <ArrowSquareOut size={18} weight="regular" aria-hidden="true" />
-              <span>Atidaryti Gmail naršyklėje</span>
             </a>
 
             <button
