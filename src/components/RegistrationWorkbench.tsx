@@ -278,6 +278,8 @@ export function RegistrationWorkbench({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <form
         onSubmit={handleSubmit}
+        method="post"
+        action="/submit"
         noValidate
         className="lg:col-span-7 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 space-y-6 shadow-soft"
       >
