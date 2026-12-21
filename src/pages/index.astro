@@ -277,104 +277,48 @@ const pillarIcons = {
 
   <section
     id="salygos"
-    data-step-section="terms"
-    style="--step-count: 4;"
-    class="step-section relative bg-tinted-light/60 dark:bg-surface-dark/60 border-y border-border-light dark:border-border-dark"
+    class="relative bg-tinted-light/60 dark:bg-surface-dark/60 border-y border-border-light dark:border-border-dark"
   >
-    <div class="desktop-step-stage py-24 md:py-32">
+    <div class="py-24 md:py-32">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div data-reveal class="lg:col-span-5 space-y-6">
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink-light dark:text-ink-dark">
-              Kaip vyksta konsultacijos?
-            </h2>
-            <p class="text-base text-muted-light dark:text-muted-dark leading-relaxed">
-              Pirmojo susitikimo metu aptariame jūsų situaciją, poreikius ir tikslus. Toliau kartu
-              sudarome jums tinkamiausią pagalbos planą, atsižvelgdami į jūsų tempą ir galimybes.
-            </p>
-            <p data-step-counter class="desktop-step-counter font-mono text-xs font-medium text-forest-900 dark:text-forest-400">
-              01 / 04
-            </p>
-            <div class="rounded-2xl border border-forest-900/20 dark:border-forest-400/25 bg-surface-light dark:bg-canvas-dark p-6 space-y-3">
-              <h3 class="text-base font-semibold text-forest-900 dark:text-forest-400">
-                Svarbu žinoti
-              </h3>
-              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
-                Nebūtina būti apsisprendus visiškai atsisakyti vartojimo ar jau turėti aiškų tikslą.
-                Kartais pirmas žingsnis yra tiesiog atvirai pasikalbėti apie tai, kas kelia nerimą.
-              </p>
-              <p class="text-sm font-medium text-ink-light dark:text-ink-dark">
-                Kreiptis pagalbos - tai ne silpnumo ženklas, o rūpestis savimi.
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div data-reveal class="lg:col-span-5">
+            <div class="space-y-6">
+              <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink-light dark:text-ink-dark">
+                Kaip vyksta konsultacijos?
+              </h2>
+              <p class="text-base text-muted-light dark:text-muted-dark leading-relaxed max-w-[48ch]">
+                Pirmojo susitikimo metu aptariame jūsų situaciją, poreikius ir tikslus. Toliau kartu
+                sudarome jums tinkamiausią pagalbos planą, atsižvelgdami į jūsų tempą ir galimybes.
               </p>
             </div>
           </div>
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div
-              data-step-box="0"
-              data-step-active="true"
-              class="step-box h-full rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-7 space-y-3 lg:cursor-pointer"
-            >
-              <div class="inline-flex items-center gap-2 text-xs font-medium text-muted-light dark:text-muted-dark">
-                <Clock size={16} weight="regular" aria-hidden="true" className="text-forest-900 dark:text-forest-400" />
-                <span>Trukmė</span>
-              </div>
-              <p class="font-mono text-4xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                {SITE.duration}
-              </p>
-              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
-                Individualus pokalbis, skirtas tik jūsų situacijai ir ramiam tempui.
-              </p>
-            </div>
-            <div
-              data-step-box="1"
-              data-step-active="false"
-              class="step-box h-full rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-7 space-y-3 lg:cursor-pointer"
-            >
-              <div class="inline-flex items-center gap-2 text-xs font-medium text-muted-light dark:text-muted-dark">
-                <ShieldCheck size={16} weight="regular" aria-hidden="true" className="text-forest-900 dark:text-forest-400" />
-                <span>Kaina</span>
-              </div>
-              <p class="font-mono text-4xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                {SITE.price}
-              </p>
-              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
-                {SITE.priceNote}
-              </p>
-            </div>
-            <div
-              data-step-box="2"
-              data-step-active="false"
-              class="step-box h-full rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-7 space-y-3 lg:cursor-pointer"
-            >
-              <div class="inline-flex items-center gap-2 text-xs font-medium text-muted-light dark:text-muted-dark">
-                <MapPin size={16} weight="regular" aria-hidden="true" className="text-forest-900 dark:text-forest-400" />
-                <span>Formatas</span>
-              </div>
-              <p class="text-2xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                Gyvai arba nuotoliu
-              </p>
-              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
-                Gyvi susitikimai vyksta Kaune, o nuotoliniai - vaizdo skambučiu, sutartu laiku.
-              </p>
-            </div>
-            <div
-              data-step-box="3"
-              data-step-active="false"
-              class="step-box h-full rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-7 space-y-3 lg:cursor-pointer"
-            >
-              <div class="inline-flex items-center gap-2 text-xs font-medium text-muted-light dark:text-muted-dark">
-                <CalendarBlank size={16} weight="regular" aria-hidden="true" className="text-forest-900 dark:text-forest-400" />
-                <span>Atsakymo laikas</span>
-              </div>
-              <p class="font-mono text-3xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                {SITE.responseSla}
-              </p>
-              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
-                Užpildžius registracijos formą arba parašius el. laišką, susisiekiama per vieną
-                darbo dieną.
-              </p>
-            </div>
-          </div>
+          <dl class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+            {[
+              { icon: Clock, label: 'Trukmė', value: SITE.duration, mono: true, note: 'Individualus pokalbis, skirtas tik jūsų situacijai ir ramiam tempui.' },
+              { icon: ShieldCheck, label: 'Kaina', value: SITE.price, mono: true, note: SITE.priceNote },
+              { icon: MapPin, label: 'Formatas', value: 'Gyvai arba nuotoliu', mono: false, note: 'Gyvi susitikimai vyksta Kaune, o nuotoliniai - vaizdo skambučiu, sutartu laiku.' },
+              { icon: CalendarBlank, label: 'Atsakymo laikas', value: SITE.responseSla, mono: true, note: 'Užpildžius registracijos formą arba parašius el. laišką, susisiekiama per vieną darbo dieną.' },
+            ].map((term, idx) => {
+              const Icon = term.icon;
+              return (
+                <div data-reveal style={`--reveal-delay: ${idx * 60}ms;`} class="border-t border-forest-900/15 dark:border-white/10 pt-5 space-y-3">
+                  <dt class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-muted-light dark:text-muted-dark">
+                    <Icon size={16} weight="regular" aria-hidden="true" className="text-forest-900 dark:text-forest-400" />
+                    <span>{term.label}</span>
+                  </dt>
+                  <dd class="space-y-2">
+                    <p class={`${term.mono ? 'font-mono text-3xl sm:text-4xl' : 'text-2xl sm:text-[1.7rem]'} font-semibold tracking-tight text-ink-light dark:text-ink-dark`}>
+                      {term.value}
+                    </p>
+                    <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed max-w-[38ch]">
+                      {term.note}
+                    </p>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
         </div>
       </div>
     </div>
