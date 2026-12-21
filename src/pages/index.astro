@@ -5,7 +5,6 @@ import Layout from '../layouts/Layout.astro';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { AUDIENCE_CLUSTERS, CORE_PRINCIPLES, FAQ_ITEMS, SITE, SUPPORT_PILLARS } from '../data/site';
 import consultationSpace from '../assets/consultation-space.webp';
-import forestLight from '../assets/forest-light.webp';
 import gustePortrait from '../assets/guste-portrait.webp';
 import gusteIllustration from '../assets/guste-illustration.webp';
 
@@ -105,14 +104,12 @@ const pillarIcons = {
 
   <section
     id="kam-skirta"
-    data-step-section="audience"
-    style={`--step-count: ${AUDIENCE_CLUSTERS.length};`}
-    class="step-section relative"
+    class="relative"
   >
-    <div class="desktop-step-stage py-24 md:py-32">
+    <div class="py-24 md:py-32">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          <div class="lg:col-span-5 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
             <div data-reveal class="space-y-4">
               <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink-light dark:text-ink-dark">
                 Kam skirtos priklausomybių konsultacijos?
@@ -121,58 +118,39 @@ const pillarIcons = {
                 Konsultacijos gali būti naudingos tiek patiems patiriantiems sunkumų, tiek
                 priklausomo žmogaus artimiesiems.
               </p>
-              <p data-step-counter class="desktop-step-counter font-mono text-xs font-medium text-forest-900 dark:text-forest-400">
-                01 / 0{AUDIENCE_CLUSTERS.length}
-              </p>
-            </div>
-            <div data-reveal style="--reveal-delay: 80ms;">
-              <div class="rounded-2xl overflow-hidden border border-border-light dark:border-border-dark shadow-soft">
-                <Image
-                  src={forestLight}
-                  alt="Rytinė saulės šviesa, sklindanti pro lengvą rūką virš žalio spygliuočių miško"
-                  widths={[640, 960, 1280]}
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  format="webp"
-                  quality={82}
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover"
-                />
-              </div>
             </div>
           </div>
 
-          <div class="lg:col-span-7 space-y-5 lg:space-y-4">
+          <ol class="lg:col-span-7 audience-list">
             {AUDIENCE_CLUSTERS.map((cluster, idx) => (
-              <div
-                data-step-box={idx}
-                data-step-active={idx === 0 ? 'true' : 'false'}
-                class="step-box rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-7 lg:p-5 space-y-4 lg:space-y-2.5 lg:cursor-pointer"
+              <li
+                data-reveal
+                class="audience-item relative grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-7 py-7 first:pt-0 last:pb-0"
               >
-                <div class="space-y-1">
-                  <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                    {cluster.title}
-                  </h3>
-                  <p class="text-sm text-muted-light dark:text-muted-dark">
-                    {cluster.summary}
-                  </p>
+                <span class="audience-index font-mono text-sm font-medium tabular-nums text-forest-900 dark:text-forest-400 pt-1">
+                  0{idx + 1}
+                </span>
+                <div class="space-y-3 lg:space-y-2">
+                  <div class="space-y-1">
+                    <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+                      {cluster.title}
+                    </h3>
+                    <p class="text-sm text-muted-light dark:text-muted-dark">
+                      {cluster.summary}
+                    </p>
+                  </div>
+                  <ul class="space-y-2 lg:space-y-1.5">
+                    {cluster.items.map((item) => (
+                      <li class="flex items-start gap-3 text-sm sm:text-base lg:text-sm text-ink-light/90 dark:text-ink-dark/90 leading-relaxed">
+                        <span aria-hidden="true" class="shrink-0 mt-[0.6em] size-1.5 rounded-full bg-forest-900/70 dark:bg-forest-400/80" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul class="space-y-2.5 lg:space-y-1.5">
-                  {cluster.items.map((item) => (
-                    <li class="flex items-start gap-3 text-sm sm:text-base lg:text-sm text-ink-light/90 dark:text-ink-dark/90 leading-relaxed">
-                      <CheckCircle
-                        size={19}
-                        weight="fill"
-                        aria-hidden="true"
-                        className="shrink-0 mt-0.5 text-forest-900 dark:text-forest-400"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </div>
@@ -308,7 +286,7 @@ const pillarIcons = {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div data-reveal class="lg:col-span-5 space-y-6">
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink-light dark:text-ink-dark">
-              Kaip vyksta konsultacijos ir kokios sąlygos
+              Kaip vyksta konsultacijos?
             </h2>
             <p class="text-base text-muted-light dark:text-muted-dark leading-relaxed">
               Pirmojo susitikimo metu aptariame jūsų situaciją, poreikius ir tikslus. Toliau kartu
