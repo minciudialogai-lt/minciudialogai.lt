@@ -161,6 +161,14 @@ body {
   display: none;
 }
 
+.audience-item + .audience-item {
+  border-top: 1px solid var(--audience-rule, rgba(3, 71, 39, 0.12));
+}
+
+.dark .audience-item + .audience-item {
+  --audience-rule: rgba(255, 255, 255, 0.08);
+}
+
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .step-section {
     height: calc(100dvh - 72px + (var(--step-count, 1) - 1) * 200px);
