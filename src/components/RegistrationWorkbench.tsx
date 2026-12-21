@@ -33,7 +33,7 @@ function buildEmailContent(draft: Omit<FormDraft, 'submittedAt'>) {
   const timeDetail = draft.preferredTime.trim() || 'Nenurodyta (galime derinti)';
 
   const lines = [
-    'Sveiki, Guste,',
+    'Sveiki Guste,',
     '',
     'Norėčiau užsiregistruoti į individualią priklausomybių konsultaciją.',
     '',
