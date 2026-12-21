@@ -194,6 +194,10 @@ export function RegistrationWorkbench({
                 Jūsų el. pašto programa turėjo atsidaryti automatiškai su užpildytu laišku.
                 Jei programa neatsidarė, laišką galite nukopijuoti žemiau ir įklijuoti į savo el. pašto paslaugą.
               </p>
+              <p className="text-sm text-muted-light dark:text-muted-dark leading-relaxed max-w-[60ch]">
+                Naudojate el. paštą naršyklėje (pvz., Outlook, Proton Mail, Yahoo, Gmail ar kitą)?
+                Spauskite „Kopijuoti laiško tekstą“, sukurkite naują laišką adresu {SITE.email} ir įklijuokite.
+              </p>
             </div>
           </div>
 
@@ -468,7 +472,7 @@ export function RegistrationWorkbench({
           </button>
 
           <p className="text-xs text-muted-light dark:text-muted-dark">
-            Atidarys paruoštą laišką jūsų el. pašte ir parodys išsiuntimo patvirtinimą.
+            Atidarys paruoštą laišką jūsų el. pašto programoje. Tinka bet kuris el. paštas - laišką galėsite ir nukopijuoti.
           </p>
         </div>
       </form>
