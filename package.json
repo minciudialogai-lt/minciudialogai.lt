@@ -14,7 +14,7 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
     "@phosphor-icons/react": "^2.1.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.4",
     "motion": "^12.9.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -26,6 +26,7 @@
     "typescript": "^5.8.0"
   },
   "overrides": {
+    "css-select": "^7.0.0",
     "css-what": "^8.1.0"
   }
 }
